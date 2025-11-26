@@ -52,11 +52,11 @@
             </div>
             <p>Perlu Dikirim Hari Ini: {{ $pesananPerluDikirim }}</p>
             <nav class="nav flex-column">
-                <a href="{{ route('transactions.create') }}" class="nav-link">Transaksi Baru</a>
-                <a class="nav-link" href="{{ route('customers.index') }}">Data Pelanggan</a>
-                <a class="nav-link" href="{{ route('transactions.history') }}">History Transaksi</a>
-                <a class="nav-link" href="{{ route('pickup.index') }}">Pesanan Pickup</a>
-                <a class="nav-link" href="{{ route('vouchers.index') }}">Kelola Voucher</a>
+                <a href="{}" class="nav-link">Transaksi Baru</a>
+                <a class="nav-link" href="{}">Data Pelanggan</a>
+                <a class="nav-link" href="{}">History Transaksi</a>
+                <a class="nav-link" href="{}">Pesanan Pickup</a>
+                <a class="nav-link" href="{}">Kelola Voucher</a>
             </nav>
 
             <!-- Tombol Logout -->
@@ -76,9 +76,9 @@
                     <div class="card mb-10 custom-card-width custom-card-radius">
                         <div class="card-body">
                             <h5 class="card-title">Ringkasan Pesanan</h5>
-                            <p><i class="ph ph-check-circle"></i> Pesanan Diterima: {{ $pesananDiterima }}</p>
-                            <p><i class="ph ph-clock"></i> Pesanan Diproses: {{ $pesananDiproses }}</p>
-                            <p><i class="ph ph-bell-simple-ringing"></i> Pesanan Selesai: {{ $pesananSelesai }}</p>
+                            <p><i class="ph ph-check-circle"></i> Pesanan Diterima:</p>
+                            <p><i class="ph ph-clock"></i> Pesanan Diproses:</p>
+                            <p><i class="ph ph-bell-simple-ringing"></i> Pesanan Selesai:</p>
 
                         </div>
                     </div>
@@ -148,23 +148,23 @@
                 <h3>Admin Panel</h3>
                 <p>Perlu Dikirim Hari Ini: {{ $pesananPerluDikirim }}</p>
                 <nav class="nav flex-column">
-                    <a href="{{ route('transactions.create') }}" class="nav-link">
+                    <a href="{}" class="nav-link">
                         <i class="ph ph-plus-circle"></i> Transaksi Baru
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>
-                    <a class="nav-link" href="{{ route('customers.index') }}">
+                    <a class="nav-link" href="{}">
                         <i class="ph ph-user-list"></i> Data Pelanggan
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>
-                    <a class="nav-link" href="{{ route('transactions.history') }}">
+                    <a class="nav-link" href="{}">
                         <i class="ph ph-clock"></i> History Transaksi
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>
-                    <a class="nav-link" href="{{ route('pickup.index') }}">
+                    <a class="nav-link" href="{}">
                         <i class="ph ph-truck"></i> Pesanan Pickup
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>
-                    <a class="nav-link" href="{{ route('vouchers.index') }}">
+                    <a class="nav-link" href="{}">
                         <i class="ph ph-ticket"></i> Kelola Voucher
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>
