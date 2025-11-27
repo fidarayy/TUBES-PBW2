@@ -52,8 +52,8 @@
             </div>
             <p>Perlu Dikirim Hari Ini: {{ $pesananPerluDikirim }}</p>
             <nav class="nav flex-column">
-                <a href="{}" class="nav-link">Transaksi Baru</a>
-                <a class="nav-link" href="{}">Data Pelanggan</a>
+                <a href="{{ route('transactions.create') }}" class="nav-link">Transaksi Baru</a>
+                <a class="nav-link" href="{{ route('customers.index') }}">Data Pelanggan</a>
                 <a class="nav-link" href="{}">History Transaksi</a>
                 <a class="nav-link" href="{}">Pesanan Pickup</a>
                 <a class="nav-link" href="{}">Kelola Voucher</a>
@@ -148,11 +148,11 @@
                 <h3>Admin Panel</h3>
                 <p>Perlu Dikirim Hari Ini: {{ $pesananPerluDikirim }}</p>
                 <nav class="nav flex-column">
-                    <a href="{}" class="nav-link">
+                    <a href="{{ route('transactions.create') }}" class="nav-link">
                         <i class="ph ph-plus-circle"></i> Transaksi Baru
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>
-                    <a class="nav-link" href="{}">
+                    <a class="nav-link" href="{{ route('customers.index') }}">
                         <i class="ph ph-user-list"></i> Data Pelanggan
                         <i class="ph ph-caret-right ms-auto"></i>
                     </a>

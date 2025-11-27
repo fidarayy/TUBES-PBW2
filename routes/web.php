@@ -8,28 +8,44 @@ use App\Http\Controllers\UserDashboardController;
 use App\Http\Middleware\RoleMiddleware;
 use App\Http\Controllers\TransactionController;
 
-Route::get('/', function () {
-    return view('auth.login');
-})->name('login');
+    Route::get('/', function () {
+        return view('auth.login');
+    })->name('login');
 
-Route::get('/debug', function () {
-    return response()->json(Auth::user());
-})->middleware('auth');
+    Route::get('/debug', function () {
+        return response()->json(Auth::user());
+    })->middleware('auth');
 
 
-Route::get('/choose-dashboard', function () {
-    return view('choose-dashboard');
-})->middleware('auth')->name('choose-dashboard');
+    Route::get('/choose-dashboard', function () {
+        return view('choose-dashboard');
+    })->middleware('auth')->name('choose-dashboard');
 
-// Dashboard kasir
-Route::middleware(['auth', RoleMiddleware::class . ':kasir'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-});
+    // Dashboard kasir
+    Route::middleware(['auth', RoleMiddleware::class . ':kasir'])->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    });
 
-// Dashboard User
-Route::middleware(['auth', RoleMiddleware::class . ':user'])->group(function () {
-    Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
-});
+    // Dashboard User
+    Route::middleware(['auth', RoleMiddleware::class . ':user'])->group(function () {
+        Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
+    });
 
+    // Transactions
+    Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/create', [TransactionController::class, 'create'])->name('transactions.create');
+    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::get('/transactions/history', [TransactionController::class, 'history'])->name('transactions.history');
+    Route::get('/transactions/{id}/edit-status', [TransactionController::class, 'editStatus'])->name('transactions.edit-status');
+    Route::put('/transactions/{id}', [TransactionController::class, 'updateStatus'])->name('transactions.update-status');
+
+
+    // Customers
+    Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
+    Route::get('/customers/create', [CustomerController::class, 'create'])->name('customers.create');
+    Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
+    Route::get('/customers/{customer_id}/edit', [CustomerController::class, 'edit'])->name('customers.edit');
+    Route::put('/customers/{customer_id}', [CustomerController::class, 'update'])->name('customers.update');
+    Route::delete('/customers/{id}', [CustomerController::class, 'destroy'])->name('customers.destroy');
 
 require __DIR__ . '/auth.php';
