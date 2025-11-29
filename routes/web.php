@@ -31,5 +31,12 @@ Route::middleware(['auth', RoleMiddleware::class . ':user'])->group(function () 
     Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard');
 });
 
+// Transactions
+    Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/create', [TransactionController::class, 'create'])->name('transactions.create');
+    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::get('/transactions/history', [TransactionController::class, 'history'])->name('transactions.history');
+    Route::get('/transactions/{id}/edit-status', [TransactionController::class, 'editStatus'])->name('transactions.edit-status');
+Route::put('/transactions/{id}', [TransactionController::class, 'updateStatus'])->name('transactions.update-status');
 
 require __DIR__ . '/auth.php';
